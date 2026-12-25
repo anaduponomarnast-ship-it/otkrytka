@@ -66,7 +66,8 @@ window.CARDS = {
     },
     label: "#8f1424",
     coupon: { kicker: "Предсказание на 2027", title: "Звёзды сошлись", text: "Рилс залетит на миллион, клиенты будут платить вовремя, а коты наконец поймут, где их лоток. Не сразу, но к декабрю точно.", small: "Возврату и обмену не подлежит", code: "№ 001", valid: "Сбудется в 2027" },
-    stamp: "ТОЧНО"
+    stamp: "ТОЧНО",
+    giftLabel: "Забрать предсказание"
   }
 };
 </script>
@@ -729,6 +730,7 @@ async function start(){
   $('#cpS').textContent=cp.small||''; $('#cpS').style.display=cp.small?'':'none';
   $('#cpC').textContent=cp.code||''; $('#cpV').textContent=cp.valid||'Действует весь 2027';
   $('#stampTxt').textContent=card.stamp||'ТВОЙ';
+  if(card.giftLabel){ const gs=document.querySelector('#giftBtn span'); if(gs) gs.textContent=card.giftLabel; }
   $('#deckSvg').innerHTML=deckSVG(); $('#armSvg').innerHTML=armSVG();
   const v=$('#vfly'); v.innerHTML=`<div class="disc">${vinylSVG(card)}</div><div class="sheen"></div>`; discEl=v.querySelector('.disc');
   buildBranches();
